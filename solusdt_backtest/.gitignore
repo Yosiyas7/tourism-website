@@ -1,0 +1,6 @@
+# Market data and the per-run trade log are regenerated on demand.
+data/*.csv
+output/trades.csv
+__pycache__/
+*.pyc
+.venv/
