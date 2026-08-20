@@ -106,3 +106,105 @@ state, exactly as a bot running live at that moment would have.
 * `output/equity.png` — equity curve and drawdown for each split, against buy &
   hold.
 * `output/trades.csv` — every round trip with its fills, fees and net P&L.
+
+---
+
+# Live / paper trading
+
+`live.py` runs the same strategy against a real exchange through ccxt. It shares
+`strategy.py` with the backtest, so the signal logic cannot drift between them.
+
+```bash
+python live.py --check                  # connectivity + market limits, no trading
+python live.py --once                   # one candle, PAPER mode (safe default)
+python live.py                          # loop forever, PAPER mode
+python live.py --live                   # real orders, real money
+python live.py --exchange binance --testnet --live   # rehearse on a real testnet
+python test_live.py                     # offline tests of the engine (no network)
+```
+
+Default exchange is **MEXC**; `--exchange` takes any ccxt spot exchange.
+
+## Credentials
+
+```bash
+export EXCHANGE_API_KEY=...
+export EXCHANGE_API_SECRET=...
+export EXCHANGE_API_PASSWORD=...   # only some exchanges (OKX)
+```
+
+On the exchange: enable **spot trading only**, leave withdrawals **disabled**, and
+whitelist the bot machine's IP. A leaked key with withdrawal rights costs you the
+account, not the trade.
+
+## Paper mode
+
+MEXC has no testnet in ccxt, so paper mode is the rehearsal: **real market data,
+simulated fills**, using the same `taker_fee` and `slippage` as the backtest, with
+the wallet persisted to `state/paper_wallet.json`. If paper results and backtest
+results disagree over the same window, the live logic has a bug — that is the
+point of running it first.
+
+Binance, OKX and Bybit do have testnets; `--testnet` uses them.
+
+## How live execution maps to the backtest
+
+The backtest decides at the close of bar N and fills at the open of bar N+1.
+Live, that is: wait for a candle to CLOSE, **drop the still-forming candle**
+(`broker._fetch_closed_candles`), compute the signal on the newest closed bar,
+send a market order immediately. That order fills at the start of the next bar —
+what the backtest assumed. Acting on the forming candle would mean trading a
+partial bar, and live behaviour would not match the backtest at all.
+
+The stop-loss is a **resting stop-market order on the exchange**, placed right
+after the entry fills and derived from the actual fill price. Without it the stop
+would only be checked when the bot wakes up hourly — a materially different and
+worse strategy than the backtested one.
+
+## Safety rails
+
+| Rail | Behaviour |
+|---|---|
+| Paper by default | Real orders require an explicit `--live`. |
+| Missing keys | `--live` without both env vars refuses to start. |
+| `HALT` file | Create `./HALT` and the bot stops trading, mid-loop included. |
+| Candle idempotency | The processed candle is persisted; the same candle is never acted on twice, even across restarts. |
+| Position reconciliation | Every tick trusts the exchange balance over its own memory — the check that stops a restarted bot double-buying. |
+| Notional cap | `max_order_notional` is a hard per-order ceiling. |
+| Slippage guard | A fill more than `max_slippage_guard` from the reference price raises instead of quietly building a position. |
+| Staleness guard | Refuses to act on candles older than `stale_candle_multiplier` timeframes. |
+| Exchange limits | Orders below the minimum amount/notional are skipped, not sent. |
+| Stop before sell | A signal exit cancels the resting stop **before** selling, since the stop reserves the balance. |
+
+## Known behaviour: re-entry after a stop
+
+After a stop-out, if the trend signal is still long the bot re-enters on the next
+candle. This is not an oversight — it is what `backtest.py` does (`qty == 0` and
+`desired == 1` on the next bar re-enters), and the live engine matches it
+deliberately. `test_live.py` asserts that parity.
+
+## Deployment
+
+`--once` is cron-friendly; run it a minute after each hour:
+
+```
+5 * * * * cd /path/to/solusdt_backtest && ./.venv/bin/python live.py --once --live >> cron.log 2>&1
+```
+
+Or run `live.py` under systemd/supervisor and let it schedule itself. It sleeps
+until each candle close plus `close_buffer_seconds`, and survives a restart via
+the state file.
+
+Every action appends a JSON line to `state/live_log.jsonl`.
+
+## Before any real money
+
+1. Run the backtest on **real** Binance data (this repo's committed metrics are
+   from synthetic data — a plumbing test, not a result).
+2. Set `CONFIG['taker_fee']` to your exchange's actual fee tier and re-run.
+   `live.py --check` prints the exchange's real taker fee and warns when it
+   disagrees with the backtest's assumption. At 0.3% per round trip, fees are
+   comparable to the entire edge of many hourly crossover systems.
+3. Paper trade for a few weeks; compare against what the backtest would have done.
+4. Go live at the exchange minimum size for a month.
+5. Only then scale to your real risk fraction.

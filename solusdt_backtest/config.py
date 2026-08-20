@@ -47,3 +47,41 @@ CONFIG = {
     "synthetic_seed": 7,
     "synthetic_start_price": 20.0,
 }
+
+
+# ===========================================================================
+# LIVE / PAPER TRADING
+# ===========================================================================
+# Used by broker.py and live.py only. The strategy and risk numbers above are
+# NOT duplicated here — live trading reads them from CONFIG so the bot and the
+# backtest can never drift apart.
+LIVE_CONFIG = {
+    # ------------------------------------------------------------ exchange --
+    "exchange_id": "mexc",             # any ccxt spot exchange: mexc, binance, okx, bybit...
+    "symbol": "SOL/USDT",
+    "timeframe": "1h",                 # must match the backtested timeframe
+    "use_testnet": False,              # MEXC has none; binance/okx/bybit do
+    # API credentials are read from these environment variables. Never hard-code
+    # keys here — this file is in git.
+    "api_key_env": "EXCHANGE_API_KEY",
+    "api_secret_env": "EXCHANGE_API_SECRET",
+    "api_password_env": "EXCHANGE_API_PASSWORD",  # only some exchanges (okx) need this
+
+    # ------------------------------------------------------------- schedule --
+    "close_buffer_seconds": 20,        # wait this long after a candle closes before acting
+    "poll_interval_seconds": 30,       # how often the loop re-checks the clock
+    "candles_to_fetch": 500,           # enough history to warm the EMAs every tick
+
+    # --------------------------------------------------------------- safety --
+    "require_live_flag": True,         # real orders only with an explicit --live
+    "max_order_notional": 1_000.0,     # hard ceiling per order, in quote currency
+    "halt_file": "HALT",               # if this file exists, the bot refuses to trade
+    "max_slippage_guard": 0.02,        # abort if the fill is >2% away from the reference price
+    "stale_candle_multiplier": 3.0,    # refuse to act on data older than 3 timeframes
+
+    # ----------------------------------------------------------------- state --
+    "state_path": "state/live_state.json",
+    "log_path": "state/live_log.jsonl",
+    "paper_wallet_path": "state/paper_wallet.json",
+    "paper_starting_quote": 10_000.0,  # starting balance for paper mode
+}

@@ -4,3 +4,8 @@ output/trades.csv
 __pycache__/
 *.pyc
 .venv/
+
+# Live-trading runtime state: wallet, positions, logs. Never commit these.
+state/
+HALT
+cron.log
