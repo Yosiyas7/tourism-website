@@ -1,0 +1,298 @@
+{
+  "mascots": [
+    {
+      "name": "Pup One",
+      "fur": "#F6E3C5",
+      "ear": "#E2BE8E",
+      "muzzle": "#FFF6E8"
+    },
+    {
+      "name": "Pup Two",
+      "fur": "#8A5A3C",
+      "ear": "#5E3B26",
+      "muzzle": "#C99B74"
+    }
+  ],
+  "pin": {
+    "code": "1234",
+    "heading": "Enter code",
+    "hint": "Sample build. The code is 1234.",
+    "special": {
+      "4321": "Close. Try it the other way round."
+    },
+    "wrong": "Nope. Try again.",
+    "retry": "Try again",
+    "right": "Access granted. Merry Christmas.",
+    "open": "Open"
+  },
+  "intro": {
+    "countdown": [
+      "3",
+      "2",
+      "1"
+    ],
+    "words": [
+      "MERRY",
+      "CHRISTMAS",
+      "FRIEND"
+    ],
+    "skip": "tap to skip"
+  },
+  "hub": {
+    "title": "SURPRISE! Pick a gift.",
+    "sub": "{names} wrapped them",
+    "locked": "Open the other three first",
+    "gifts": {
+      "quiz1": "How well do you know me?",
+      "quiz2": "Which would I pick?",
+      "jokes": "Our inside jokes",
+      "heart": "One last gift"
+    }
+  },
+  "quiz1": {
+    "title": "How well do you know me?",
+    "questions": [
+      {
+        "q": "Sample question one?",
+        "correct": "The right answer",
+        "others": [
+          "Wrong A",
+          "Wrong B",
+          "Wrong C"
+        ],
+        "reveal": "Sample reveal line one."
+      },
+      {
+        "q": "Sample question two?",
+        "correct": "Correct again",
+        "others": [
+          "Not this",
+          "Nor this",
+          "Nope"
+        ],
+        "reveal": "Sample reveal line two."
+      },
+      {
+        "q": "Sample question three?",
+        "correct": "This one",
+        "others": [
+          "That one",
+          "Another",
+          "The last"
+        ],
+        "reveal": "Sample reveal line three."
+      }
+    ],
+    "titles": [
+      {
+        "min": 3,
+        "text": "Certified expert."
+      },
+      {
+        "min": 2,
+        "text": "Pretty good."
+      },
+      {
+        "min": 0,
+        "text": "We need more date nights."
+      }
+    ],
+    "next": "Next",
+    "finish": "See my score",
+    "back": "Back to the gifts"
+  },
+  "quiz2": {
+    "title": "Which would I pick?",
+    "questions": [
+      {
+        "q": "Sample this-or-that one",
+        "options": [
+          "Option A",
+          "Option B",
+          "Option C",
+          "Option D"
+        ],
+        "pick": 0,
+        "note": "Sample note one."
+      },
+      {
+        "q": "Sample this-or-that two",
+        "options": [
+          "Tea",
+          "Coffee"
+        ],
+        "pick": 1,
+        "note": "Sample note two."
+      },
+      {
+        "q": "Sample this-or-that three",
+        "options": [
+          "Same",
+          "Same",
+          "Same"
+        ],
+        "pick": 0,
+        "note": "Sample note three."
+      }
+    ],
+    "pickLabel": "My pick",
+    "match": "Great minds",
+    "end": "You read my mind {n} times out of {total}",
+    "next": "Next",
+    "finish": "Finish",
+    "back": "Back to the gifts"
+  },
+  "jokes": {
+    "title": "Our inside jokes",
+    "hint": "Tap one. Open {needed} to finish this gift.",
+    "needed": 8,
+    "done": "Gift done. Keep going if you like.",
+    "close": "Close",
+    "pills": [
+      {
+        "pill": "Sample joke 1",
+        "card": "Sample context for joke 1."
+      },
+      {
+        "pill": "Sample joke 2",
+        "card": "Sample context for joke 2."
+      },
+      {
+        "pill": "Sample joke 3",
+        "card": "Sample context for joke 3."
+      },
+      {
+        "pill": "Sample joke 4",
+        "card": "Sample context for joke 4."
+      },
+      {
+        "pill": "Sample joke 5",
+        "card": "Sample context for joke 5."
+      },
+      {
+        "pill": "Sample joke 6",
+        "card": "Sample context for joke 6."
+      },
+      {
+        "pill": "Sample joke 7",
+        "card": "Sample context for joke 7."
+      },
+      {
+        "pill": "Sample joke 8",
+        "card": "Sample context for joke 8."
+      },
+      {
+        "pill": "Sample joke 9",
+        "card": "Sample context for joke 9."
+      },
+      {
+        "pill": "Sample joke 10",
+        "card": "Sample context for joke 10."
+      }
+    ]
+  },
+  "heart": {
+    "title": "Everything you are",
+    "words": [
+      "Kind",
+      "Radiant",
+      "Funny",
+      "Gentle",
+      "Brave",
+      "Faithful",
+      "Patient",
+      "Stunning",
+      "Warm",
+      "Witty",
+      "Thoughtful",
+      "Loyal",
+      "Generous",
+      "Graceful",
+      "Silly",
+      "Strong",
+      "Tender",
+      "Bright",
+      "Honest",
+      "Playful",
+      "Caring",
+      "Wise",
+      "Beautiful",
+      "Joyful",
+      "Selfless",
+      "Cheeky",
+      "Devoted",
+      "Sweet",
+      "Clever",
+      "Humble",
+      "Fearless",
+      "Adorable",
+      "Giving",
+      "Steady",
+      "Sunny",
+      "Elegant",
+      "Curious",
+      "Loving",
+      "Prayerful",
+      "Lively",
+      "Dazzling",
+      "Soft",
+      "Fierce",
+      "Dreamy",
+      "Classy",
+      "Bubbly",
+      "Sincere",
+      "Creative",
+      "Calm",
+      "Charming",
+      "Precious",
+      "Daring",
+      "Lovely",
+      "Gracious",
+      "Glowing",
+      "Trusting",
+      "Smart",
+      "Gorgeous",
+      "Encouraging",
+      "Spirited",
+      "Forgiving",
+      "Hopeful",
+      "Passionate",
+      "Dependable",
+      "Magnetic",
+      "Delightful",
+      "Nurturing",
+      "Resilient",
+      "Captivating",
+      "Vibrant",
+      "Cuddly",
+      "Genuine",
+      "Hilarious",
+      "Comforting",
+      "Cherished",
+      "Wonderful",
+      "My bestie",
+      "My wife",
+      "My home",
+      "Mine"
+    ],
+    "more": "One more thing…"
+  },
+  "mail": {
+    "title": "You've got mail",
+    "tap": "Tap the seal",
+    "seal": "A & B",
+    "letter": [
+      "Merry Christmas.",
+      "This is the sample letter. The real one lives in content.local.json.",
+      "The last lines are the clue to the final stop.",
+      "Love, me"
+    ],
+    "showAll": "tap to show it all",
+    "next": "Done reading"
+  },
+  "final": {
+    "title": "Go find your last envelope",
+    "sub": "Merry Christmas",
+    "replay": "Replay"
+  }
+}

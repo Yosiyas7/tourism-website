@@ -1,0 +1,10 @@
+node_modules
+dist
+# Real words, PIN, jokes and letter live here. Never commit to a public repo.
+src/content.local.json
+# Yos's own copies. Keep out of anything public.
+public/audio/*.m4a
+public/audio/*.mp3
+public/photos/*
+!public/photos/.gitkeep
+qr/qr-card.svg
